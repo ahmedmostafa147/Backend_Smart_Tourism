@@ -17,11 +17,14 @@ from sqlalchemy.ext.declarative import declarative_base
 from fastapi_session import Session
 import secrets
 from datetime import datetime
+from sqlalchemy.orm import declarative_base
 
 
 load_dotenv()
 
 app = FastAPI()
+
+
 
 SECRET_KEY = "REDACTED"
 ALGORITHM = "HS256"
