@@ -31,7 +31,7 @@ from starlette.middleware.sessions import SessionMiddleware
 app.add_middleware(SessionMiddleware, secret_key="REDACTED")
 
 
-DATABASE_URL = r"REDACTED"
+DATABASE_URL = "mssql+pyodbc://REDACTED@SQL5113.site4now.net/db_aa8202_tourism?driver=ODBC+Driver+17+for+SQL+Server"
 engine = create_engine(DATABASE_URL)
 metadata = MetaData()
 
