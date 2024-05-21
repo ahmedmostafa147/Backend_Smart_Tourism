@@ -11,6 +11,7 @@ from typing import List, Optional
 from datetime import timezone
 import random
 import asyncio
+from jose import JWTError, jwt
 from sqlalchemy.orm import sessionmaker, relationship
 from sqlalchemy.orm import declarative_base
 from fastapi_session import Session
@@ -47,7 +48,7 @@ from starlette.middleware.sessions import SessionMiddleware
 app.add_middleware(SessionMiddleware, secret_key="REDACTED")
 
 
-DATABASE_URL = f"REDACTED"
+DATABASE_URL = "mssql+pyodbc://REDACTED@SQL5113.site4now.net/db_aa8202_tourism?driver=ODBC+Driver+17+for+SQL+Server"
 engine = create_engine(DATABASE_URL)
 metadata = MetaData()
 
@@ -871,3 +872,6 @@ async def protected_endpoint(current_user: str = Depends(get_current_user), db: 
 async def unprotected_endpoint():
 
     return {"message": "This endpoint is accessible without authentication."}
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(app, host="0.0.0.0", port=80)
