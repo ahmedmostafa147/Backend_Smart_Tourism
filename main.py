@@ -17,6 +17,8 @@ from datetime import datetime
 from sqlalchemy.orm import joinedload
 from fastapi.responses import RedirectResponse
 from starlette.config import Config
+
+config = Config(".env")
 from urllib.parse import urlencode
 import httpx
 import smtplib
@@ -35,14 +37,14 @@ load_dotenv()
 
 app = FastAPI()
 
-SECRET_KEY = "REDACTED"
+SECRET_KEY = config("SECRET_KEY")
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 30
 
-app.add_middleware(SessionMiddleware, secret_key="REDACTED")
+app.add_middleware(SessionMiddleware, secret_key=config("SESSION_SECRET"))
 
 
-DATABASE_URL = "mssql+pyodbc://REDACTED@SQL5113.site4now.net/db_aa8202_tourism?driver=ODBC+Driver+17+for+SQL+Server"
+DATABASE_URL = config("DATABASE_URL")
 engine = create_engine(DATABASE_URL)
 metadata = MetaData()
 
@@ -537,7 +539,6 @@ def get_db():
     finally:
         db.close()
 
-config = Config(".env")
 GOOGLE_CLIENT_ID = config("GOOGLE_CLIENT_ID")
 GOOGLE_CLIENT_SECRET = config("GOOGLE_CLIENT_SECRET")
 REDIRECT_URI = "http://smart-tourism-mjyq.onrender.com/auth/google/callback"
