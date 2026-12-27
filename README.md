@@ -38,7 +38,7 @@ uvicorn main:app --reload
 | Backend API | this repo |
 | Trip-plan model | [Model-Smart-Tourism](https://github.com/ahmedmostafa147/Model-Smart-Tourism) |
 | "You may like" model | [model_my_like](https://github.com/ahmedmostafa147/model_my_like) |
-| Dataset | [A_data_set_for_14_Arab_countries…](https://github.com/ahmedmostafa147/A_data_set_for_14_Arab_countries_that_includes_restaurants_hotels_places) |
+| Dataset | [Arab tourism dataset](https://github.com/ahmedmostafa147/arab-tourism-dataset) |
 
 ---
 Built by [Ahmed Mustafa](https://github.com/ahmedmostafa147)
